@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | Abhishek Enterprises</title>
+<meta name="description" content="Tell us about your project — residential, commercial, hospitality or workplace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="hero short" style="--img:url(https://abhishekenterprisesmodernwebsitev5-pi.vercel.app/assets/classic-residence-detail.jpg)">
+  <div class="wrap">
+    <span class="eyebrow">Have a project in mind?</span>
+    <h1>Let’s make room<br><em>for something special.</em></h1>
+    <p>Tell us a little about your project. We’d love to hear what you have in mind.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split" style="align-items:start;grid-template-columns:1fr 1.5fr">
+    <div class="reveal">
+      <span class="eyebrow">Get in touch</span>
+      <h2>Start a <em>conversation.</em></h2>
+      <ul class="info" style="margin-top:30px">
+        <li><small>Email</small><a href="mailto:hello@abhishekenterprises.in" class="link">hello@abhishekenterprises.in</a></li>
+        <li><small>Follow</small><a href="https://www.instagram.com/aedesignlab?dlrf=dm5teDd1ZWE0YmE3" target="_blank" rel="noopener">Instagram ↗</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/share/1E5nBgWrCK/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook ↗</a></li>
+        <li><small>We work on</small>Residential · Commercial · Hospitality · Workplace</li>
+        <li><small>What happens next</small>We read every enquiry, then reach out to set up a first conversation about your brief.</li>
+      </ul>
+    </div>
+    <form id="contact-form" class="reveal">
+      <label>Name<input name="Name" required autocomplete="name"></label>
+      <label>Email<input name="Email" type="email" required autocomplete="email"></label>
+      <label>Phone<input name="Phone" type="tel" autocomplete="tel"></label>
+      <label>Project type
+        <select name="Project type" required>
+          <option value="">Choose one</option><option>Residential</option><option>Hospitality</option><option>Commercial & Workplace</option><option>Landscape</option><option>Other</option>
+        </select>
+      </label>
+      <label>Location<input name="Location"></label>
+      <label>Approximate size<input name="Approximate size" placeholder="e.g. 2,500 sq ft"></label>
+      <label class="full">Expected timeline<input name="Timeline" placeholder="e.g. Start in 3 months"></label>
+      <label class="full">Tell us about your project<textarea name="Message" required></textarea></label>
+      <div class="full" style="grid-column:1/-1"><button class="btn solid" type="submit">Send enquiry ↗</button></div>
+    </form>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="js/main.js"></script>
+</body>
+</html>
