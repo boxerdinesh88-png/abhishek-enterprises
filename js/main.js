@@ -132,3 +132,26 @@ if (contact) contact.onsubmit = e => {
   const body = Object.entries(d).map(([k, v]) => `${k}: ${v}`).join("\n");
   location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Project Enquiry – " + d.Name)}&body=${encodeURIComponent(body)}`;
 };
+
+// home hero slideshow; respects reduced-motion by not auto-advancing
+const slides = document.querySelectorAll(".slide");
+if (slides.length) {
+  const dots = document.querySelectorAll(".hero-dots button");
+  const count = document.querySelector(".hero-count b");
+  const cap = document.querySelector(".hero-cap");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = 0, timer;
+  const go = n => {
+    slides[cur].classList.remove("on"); dots[cur].classList.remove("on");
+    cur = (n + slides.length) % slides.length;
+    void dots[cur].offsetWidth; // restart the progress-bar animation
+    slides[cur].classList.add("on"); dots[cur].classList.add("on");
+    count.textContent = String(cur + 1).padStart(2, "0");
+    cap.style.opacity = 0;
+    setTimeout(() => { cap.textContent = slides[cur].dataset.cap; cap.style.opacity = 1; }, 300);
+    clearTimeout(timer);
+    if (!still) timer = setTimeout(() => go(cur + 1), 6000);
+  };
+  dots.forEach((d, k) => d.onclick = () => go(k));
+  go(0);
+}

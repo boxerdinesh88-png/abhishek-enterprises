@@ -8,21 +8,45 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 <div id="site-header"></div>
 
-<section class="hero" style="--img:url(https://abhishekenterprisesmodernwebsitev5-pi.vercel.app/assets/villa-front-01.jpg)">
+<section class="hero hero-main" aria-label="Featured work">
+  <div class="slides" aria-hidden="true">
+    <div class="slide on" data-cap="Residential Architecture" style="--img:url(https://abhishekenterprisesmodernwebsitev5-pi.vercel.app/assets/villa-front-01.jpg)"></div>
+    <div class="slide" data-cap="Landscape-led Living" style="--img:url(https://abhishekenterprisesmodernwebsitev5-pi.vercel.app/assets/villa-side-01.jpg)"></div>
+    <div class="slide" data-cap="Indoor–Outdoor Living" style="--img:url(https://abhishekenterprisesmodernwebsitev5-pi.vercel.app/assets/garden-modern-01.jpg)"></div>
+    <div class="slide" data-cap="Classic Residence" style="--img:url(https://abhishekenterprisesmodernwebsitev5-pi.vercel.app/assets/classic-residence-01.jpg)"></div>
+  </div>
   <div class="wrap">
     <span class="eyebrow">Abhishek Enterprises · Architecture & Living</span>
-    <h1>Designed to inspire.<br><em>Built to belong.</em></h1>
+    <h1><span class="line"><span>Designed to inspire.</span></span><span class="line"><em>Built to belong.</em></span></h1>
     <p>From architectural planning and bespoke interiors to project coordination and carefully selected finishes, we shape spaces around the people who use them.</p>
-    <a href="projects.html" class="btn">Discover our projects ↘</a>
+    <div class="hero-ctas">
+      <a href="projects.html" class="btn light">Discover our projects ↘</a>
+      <a href="contact.html" class="btn">Start a project ↗</a>
+    </div>
+  </div>
+  <div class="wrap hero-bar">
+    <div class="hero-count"><b>01</b> / 04</div>
+    <div class="hero-dots">
+      <button aria-label="Slide 1" class="on"><i></i></button><button aria-label="Slide 2"><i></i></button><button aria-label="Slide 3"><i></i></button><button aria-label="Slide 4"><i></i></button>
+    </div>
+    <div class="hero-cap">Residential Architecture</div>
+    <a href="#intro" class="scroll-cue" aria-label="Scroll down"></a>
   </div>
 </section>
 
-<section>
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Architecture</span><span>Interior Design</span><span>Development Management</span><span>Project Supervision</span><span>Furniture Procurement</span><span>Landscape</span>
+    <span>Architecture</span><span>Interior Design</span><span>Development Management</span><span>Project Supervision</span><span>Furniture Procurement</span><span>Landscape</span>
+  </div>
+</div>
+
+<section id="intro">
   <div class="wrap split">
     <div class="reveal">
       <span class="eyebrow">A little about us</span>
@@ -92,6 +116,6 @@
 </section>
 
 <div id="site-footer"></div>
-<script src="js/main.js?v=4"></script>
+<script src="js/main.js?v=5"></script>
 </body>
 </html>
