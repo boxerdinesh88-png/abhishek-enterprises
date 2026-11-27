@@ -39,6 +39,7 @@ section{padding:110px 0}
 .logo polyline,.logo line:not([stroke]){stroke-dasharray:80;stroke-dashoffset:80;animation:draw 1.4s .2s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 [id]{scroll-margin-top:100px}
+.sticky{position:sticky;top:120px}
 .menu{display:flex;gap:30px;list-style:none;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
 .menu a{padding:6px 0;border-bottom:1px solid transparent}
 .menu a:hover,.menu a.active{border-color:currentColor}
@@ -54,6 +55,7 @@ section{padding:110px 0}
 
 /* grids */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.split.wide-right{grid-template-columns:1fr 1.5fr}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
@@ -117,7 +119,7 @@ details p{color:var(--muted);margin-top:14px;max-width:720px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 label{display:flex;flex-direction:column;gap:7px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted)}
 label.full{grid-column:1/-1}
-input,select,textarea{font:1rem var(--sans);padding:14px 16px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:2px;text-transform:none;letter-spacing:0}
+input,select,textarea{width:100%;min-width:0;font:1rem var(--sans);padding:14px 16px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:2px;text-transform:none;letter-spacing:0}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--olive);outline-offset:1px}
 textarea{min-height:140px;resize:vertical}
 .info{list-style:none}
@@ -228,10 +230,11 @@ a:hover .frame img,.frame:hover img{transform:scale(1.05)}
   .nav .btn{display:none}
 }
 @media (max-width:960px){
+  .sticky{position:static}
   .svc{grid-template-columns:1fr;gap:34px}
   .svc:nth-child(even) .svc-img{order:0}
   .svc:nth-child(even) .svc-num{left:0;right:auto;padding:18px 26px 0 0}
-  .split,.grid2{grid-template-columns:1fr;gap:40px}
+  .split,.split.wide-right,.grid2{grid-template-columns:1fr;gap:40px}
   .grid3,.projects,.grid4{grid-template-columns:1fr 1fr}
   .fgrid{grid-template-columns:1fr 1fr}
   .strip{grid-template-columns:1fr 1fr}
