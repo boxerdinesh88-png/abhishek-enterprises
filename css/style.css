@@ -204,3 +204,22 @@ a:hover .frame img,.frame:hover img{transform:scale(1.05)}
   .grid3,.projects,.grid4,.fgrid,form{grid-template-columns:1fr}
   .step{grid-template-columns:1fr;gap:6px}
 }
+
+/* home: image service cards, details slide up on hover/focus */
+.svc-card{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;color:#fff;background:var(--dark)}
+.svc-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.svc-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,18,.05) 30%,rgba(20,22,18,.85));transition:background-color .5s}
+.svc-card:hover::after,.svc-card:focus-visible::after{background-color:rgba(20,22,18,.45)}
+.svc-card:hover img,.svc-card:focus-visible img{transform:scale(1.07)}
+.svc-ico{position:absolute;top:22px;right:24px;z-index:1;width:46px;height:46px;border:1px solid rgba(255,255,255,.45);border-radius:50%;display:grid;place-items:center;font-size:1.2rem;transition:.4s}
+.svc-card:hover .svc-ico{background:var(--sand);color:var(--dark);border-color:var(--sand)}
+.svc-text{position:absolute;left:0;right:0;bottom:0;padding:30px;z-index:1}
+.svc-text .num{color:var(--sand);margin-bottom:8px}
+.svc-text h3{font-size:1.6rem}
+.svc-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1),opacity .45s}
+.svc-more > div{overflow:hidden;min-height:0}
+.svc-more p{color:#e0e2d8;padding-top:12px}
+.svc-link{display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--sand);padding-top:16px}
+.svc-card:hover .svc-more,.svc-card:focus-visible .svc-more{grid-template-rows:1fr;opacity:1}
+/* touch screens can't hover: always show the text there */
+@media (hover:none){.svc-more{grid-template-rows:1fr;opacity:1}.svc-card::after{background-color:rgba(20,22,18,.3)}}
