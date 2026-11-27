@@ -69,11 +69,6 @@ document.getElementById("site-footer").outerHTML = (here === "contact.html" ? ""
           <li><a href="mailto:${EMAIL}">${EMAIL}</a></li>
           <li>Residential · Commercial<br>Hospitality · Workplace</li>
         </ul>
-        <h4 style="margin-top:26px">Design notes</h4>
-        <form class="news" id="news">
-          <input type="email" required placeholder="Your email" aria-label="Your email">
-          <button type="submit">JOIN</button>
-        </form>
       </div>
     </div>
     <div class="fbottom">
@@ -129,15 +124,11 @@ document.querySelectorAll(".project img").forEach(img => img.onclick = () => {
 lb.onclick = () => lb.classList.remove("open");
 addEventListener("keydown", e => e.key === "Escape" && lb.classList.remove("open"));
 
-// contact form + newsletter: no backend, so open the visitor's mail app with everything filled in
+// contact form: no backend, so open the visitor's mail app with everything filled in
 const contact = document.getElementById("contact-form");
 if (contact) contact.onsubmit = e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(contact));
   const body = Object.entries(d).map(([k, v]) => `${k}: ${v}`).join("\n");
   location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Project Enquiry – " + d.Name)}&body=${encodeURIComponent(body)}`;
-};
-document.getElementById("news").onsubmit = e => {
-  e.preventDefault();
-  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Subscribe to design notes")}&body=${encodeURIComponent("Please add " + e.target[0].value)}`;
 };
