@@ -47,7 +47,7 @@ section{padding:110px 0}
 .burger{display:none;background:none;border:0;color:inherit;font-size:1.6rem;cursor:pointer}
 
 /* hero */
-.hero{min-height:100vh;display:flex;align-items:flex-end;padding:0 0 90px;color:#fff}
+.hero{min-height:100vh;display:flex;align-items:flex-end;padding:130px 0 90px;color:#fff}
 .hero.short{min-height:62vh;padding-bottom:70px}
 .hero p{color:#e0e2d8;max-width:560px;margin:22px 0 34px;font-size:1.1rem}
 .hero .eyebrow{color:var(--sand)}
@@ -192,7 +192,7 @@ a:hover .frame img,.frame:hover img{transform:scale(1.05)}
 .slide{position:absolute;inset:0;background:var(--img) center/cover;opacity:0;transform:scale(1.14);transition:opacity 1.6s ease,transform 0s 1.6s}
 .slide.on{opacity:1;transform:scale(1);transition:opacity 1.6s ease,transform 8s cubic-bezier(.25,.6,.3,1)}
 .slides::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,20,16,.78),rgba(18,20,16,.35) 60%,rgba(18,20,16,.15)),linear-gradient(0deg,rgba(18,20,16,.7),transparent 45%)}
-.hero-main h1{animation:none!important;font-size:clamp(2.8rem,7vw,5.8rem);letter-spacing:-.01em}
+.hero-main h1{animation:none!important;font-size:clamp(2.6rem,min(7vw,10.5vh),5.8rem);letter-spacing:-.01em}
 .hero-main h1 .line{display:block;overflow:hidden;padding-bottom:.1em}
 .hero-main h1 .line > *{display:inline-block;animation:lineUp 1.2s .25s cubic-bezier(.2,.7,.2,1) both}
 .hero-main h1 .line + .line > *{animation-delay:.42s}
@@ -264,3 +264,10 @@ a:hover .frame img,.frame:hover img{transform:scale(1.05)}
 .svc-card:hover .svc-more,.svc-card:focus-visible .svc-more{grid-template-rows:1fr;opacity:1}
 /* touch screens can't hover: always show the text there */
 @media (hover:none){.svc-more{grid-template-rows:1fr;opacity:1}.svc-card::after{background-color:rgba(20,22,18,.3)}}
+/* short laptop screens: tighten the hero so text, buttons and slide bar all fit above the fold */
+@media (max-height:720px) and (min-width:601px){
+  .hero{padding-top:110px}
+  .hero-main{padding-bottom:110px}
+  .hero-main p{margin:14px 0 22px}
+  .hero > .hero-bar{bottom:26px}
+}
